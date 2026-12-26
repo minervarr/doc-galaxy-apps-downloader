@@ -1,0 +1,400 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Galaxy Apps Downloader (desktop CLI)}\label{galaxy-apps-downloader-desktop-cli}
+
+A friendly Python CLI for downloading APK files straight from Samsung\textquotesingle s Galaxy
+Store servers. It is a desktop port of the Android app in \href{old/}{\texttt{old/}}, which
+is kept untouched for reference.
+
+\begin{itemize}
+\tightlist
+\item
+  Guided wizard when you just run \texttt{galaxyapps}
+\item
+  App presets with real names (\texttt{My\ Files}, \texttt{Samsung\ Internet}, \ldots), so you do not
+  have to memorise \texttt{com.sec.android.app.*}
+\item
+  Device-model picker with a saved list
+\item
+  Remembers the last device, SDK level, and download folder
+\item
+  Live progress, speed, and ETA
+\item
+  Resumable downloads (\texttt{.part} files), overwrite, or keep-both modes
+\item
+  Download history
+\item
+  Scriptable commands with \texttt{-\/-json} and \texttt{-\/-quiet}
+\item
+  Works with plain Python; install \texttt{rich} for nicer tables and progress bars
+\end{itemize}
+
+\subsection{Install with uv}\label{install-with-uv}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Run from the repository (no global install)}
+\ExtensionTok{uv}\NormalTok{ run galaxyapps}
+
+\CommentTok{\# Optional: nicer tables and progress bars}
+\ExtensionTok{uv}\NormalTok{ run }\AttributeTok{{-}{-}extra}\NormalTok{ rich galaxyapps}
+
+\CommentTok{\# Install globally as \textasciigrave{}galaxyapps\textasciigrave{} and \textasciigrave{}gad\textasciigrave{}}
+\ExtensionTok{uv}\NormalTok{ tool install . }\AttributeTok{{-}{-}with}\NormalTok{ rich}
+\end{Highlighting}
+\end{Shaded}
+
+Without \texttt{rich}, everything still works with a plain ANSI progress bar.
+
+\subsection{Quick start}\label{quick-start}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Guided wizard}
+\ExtensionTok{galaxyapps}
+
+\CommentTok{\# Download a preset app}
+\ExtensionTok{galaxyapps}\NormalTok{ download }\StringTok{"My Files"}
+
+\CommentTok{\# Download by package name}
+\ExtensionTok{galaxyapps}\NormalTok{ download com.sec.android.app.myfiles }\AttributeTok{{-}m}\NormalTok{ SM{-}G970F }\AttributeTok{{-}s}\NormalTok{ 29}
+
+\CommentTok{\# Look up metadata without downloading}
+\ExtensionTok{galaxyapps}\NormalTok{ info }\StringTok{"Samsung Internet"}
+
+\CommentTok{\# List every Android{-}version build available for a device}
+\ExtensionTok{galaxyapps}\NormalTok{ info Clock }\AttributeTok{{-}m}\NormalTok{ SM{-}S918B }\AttributeTok{{-}{-}all{-}versions}
+
+\CommentTok{\# Download all of them (deduplicated by version code)}
+\ExtensionTok{galaxyapps}\NormalTok{ download Clock }\AttributeTok{{-}m}\NormalTok{ SM{-}S918B }\AttributeTok{{-}{-}all{-}versions} \AttributeTok{{-}y}
+
+\CommentTok{\# See bundled apps}
+\ExtensionTok{galaxyapps}\NormalTok{ apps}
+\ExtensionTok{galaxyapps}\NormalTok{ apps notes}
+
+\CommentTok{\# Manage device models}
+\ExtensionTok{galaxyapps}\NormalTok{ models list}
+\ExtensionTok{galaxyapps}\NormalTok{ models add SM{-}G991B}
+\ExtensionTok{galaxyapps}\NormalTok{ models remove SM{-}G991B}
+\ExtensionTok{galaxyapps}\NormalTok{ models reset}
+
+\CommentTok{\# Settings}
+\ExtensionTok{galaxyapps}\NormalTok{ config show}
+\ExtensionTok{galaxyapps}\NormalTok{ config set download\_dir \textasciitilde{}/APKs}
+\ExtensionTok{galaxyapps}\NormalTok{ config set api.csc DBT}
+\ExtensionTok{galaxyapps}\NormalTok{ config path}
+\ExtensionTok{galaxyapps}\NormalTok{ config reset}
+
+\CommentTok{\# Past downloads}
+\ExtensionTok{galaxyapps}\NormalTok{ history}
+\ExtensionTok{galaxyapps}\NormalTok{ history }\AttributeTok{{-}{-}clear}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Scripting}\label{scripting}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{galaxyapps}\NormalTok{ download com.sec.android.app.sbrowser }\AttributeTok{{-}m}\NormalTok{ SM{-}G970F }\AttributeTok{{-}s}\NormalTok{ 29 }\AttributeTok{{-}y} \AttributeTok{{-}{-}json}
+\ExtensionTok{galaxyapps}\NormalTok{ info com.sec.android.app.sbrowser }\AttributeTok{{-}{-}json}
+\ExtensionTok{galaxyapps}\NormalTok{ apps }\AttributeTok{{-}{-}json}
+\ExtensionTok{galaxyapps}\NormalTok{ history }\AttributeTok{{-}{-}json}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{-\/-json} writes one JSON document to stdout and suppresses human output.
+Errors still go to stderr, and the process exits non-zero.
+
+\subsection{Download behaviour}\label{download-behaviour}
+
+\begin{itemize}
+\tightlist
+\item
+  Files are named \texttt{package-versionCode.apk}.
+\item
+  If you omit \texttt{-\/-sdk}, the CLI starts at 34 and probes a few levels until
+  Samsung returns a build, then tells you which level it used.
+\item
+  \texttt{-\/-all-versions} (alias \texttt{-\/-all-sdks}) scans SDK levels 19--37 and downloads
+  every distinct version Samsung still serves. Filenames already include the
+  version code, so the versions sit side by side.
+\end{itemize}
+
+\subsubsection{All Android versions for one device}\label{all-android-versions-for-one-device}
+
+Samsung serves a different build for each Android SDK level, and older builds
+remain downloadable. For example, \texttt{Clock} on \texttt{SM-S918B} currently yields five
+distinct APKs:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{SDK  Version     Version code  Size}
+\NormalTok{33   12.2.15.12  1221512100    27.9 MB}
+\NormalTok{34   12.3.30.38  1233038100    31.5 MB}
+\NormalTok{35   12.4.10.10  1241010100    35.9 MB}
+\NormalTok{36   12.5.60.27  1256027100    57.6 MB}
+\NormalTok{37   12.6.05.23  1260523100    58.8 MB}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{galaxyapps}\NormalTok{ info Clock }\AttributeTok{{-}m}\NormalTok{ SM{-}S918B }\AttributeTok{{-}{-}all{-}versions}
+\ExtensionTok{galaxyapps}\NormalTok{ download Clock }\AttributeTok{{-}m}\NormalTok{ SM{-}S918B }\AttributeTok{{-}{-}all{-}versions} \AttributeTok{{-}y} \AttributeTok{{-}o}\NormalTok{ \textasciitilde{}/Downloads/Clock}
+\end{Highlighting}
+\end{Shaded}
+
+Scanning takes one request per SDK level. Results are de-duplicated by version
+code, so if several SDK levels serve the same build it is downloaded once.
+
+\begin{itemize}
+\tightlist
+\item
+  Existing files are skipped by default.
+\item
+  \texttt{-\/-overwrite} replaces an existing APK.
+\item
+  \texttt{-\/-rename} keeps both files (\texttt{name\ (1).apk}).
+\item
+  \texttt{-\/-resume} continues a \texttt{.part} file with an HTTP \texttt{Range} request.
+\item
+  Interrupted downloads keep the \texttt{.part} file. Re-run with \texttt{-\/-resume}.
+\item
+  A local partial file is verified against Samsung\textquotesingle s reported size before it is
+  renamed to the final \texttt{.apk}.
+\end{itemize}
+
+\subsection{Configuration}\label{configuration}
+
+Settings live in a JSON file:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Platform & Location \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Linux & \texttt{\$XDG\_CONFIG\_HOME/galaxyapps/config.json} (usually \texttt{\textasciitilde{}/.config/galaxyapps/}) \\
+macOS & \texttt{\textasciitilde{}/Library/Application\ Support/galaxyapps/config.json} \\
+Windows & \texttt{\%APPDATA\%\textbackslash{}galaxyapps\textbackslash{}config.json} \\
+\end{longtable}
+}
+
+Override the location with \texttt{GALAXYAPPS\_CONFIG\_DIR} (or \texttt{GAD\_CONFIG\_DIR}).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}
+  \DataTypeTok{"download\_dir"}\FunctionTok{:} \StringTok{"/home/you/Downloads"}\FunctionTok{,}
+  \DataTypeTok{"last\_device\_model"}\FunctionTok{:} \StringTok{"SM{-}G970F"}\FunctionTok{,}
+  \DataTypeTok{"last\_sdk\_version"}\FunctionTok{:} \DecValTok{34}\FunctionTok{,}
+  \DataTypeTok{"saved\_models"}\FunctionTok{:} \OtherTok{[}\StringTok{"SM{-}G970F"}\OtherTok{,} \StringTok{"SM{-}A515F"}\OtherTok{]}\FunctionTok{,}
+  \DataTypeTok{"api"}\FunctionTok{:} \FunctionTok{\{}
+    \DataTypeTok{"mcc"}\FunctionTok{:} \StringTok{"425"}\FunctionTok{,}
+    \DataTypeTok{"mnc"}\FunctionTok{:} \StringTok{"01"}\FunctionTok{,}
+    \DataTypeTok{"csc"}\FunctionTok{:} \StringTok{"ILO"}\FunctionTok{,}
+    \DataTypeTok{"system\_id"}\FunctionTok{:} \StringTok{"1608665720954"}\FunctionTok{,}
+    \DataTypeTok{"caller\_id"}\FunctionTok{:} \StringTok{"com.sec.android.app.samsungapps"}\FunctionTok{,}
+    \DataTypeTok{"abi\_type"}\FunctionTok{:} \StringTok{"64"}\FunctionTok{,}
+    \DataTypeTok{"extuk"}\FunctionTok{:} \StringTok{"0191d6627f38685f"}
+  \FunctionTok{\}}
+\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+The \texttt{api} values mirror the original Android app. Change \texttt{csc}, \texttt{mcc}, \texttt{mnc},
+or \texttt{abi\_type} if a package is not available for the default profile. Use
+\texttt{galaxyapps\ config\ set\ api.csc\ DBT} and similar.
+
+Download history is stored next to the config as \texttt{history.json} (last 500
+entries).
+
+\subsection{How it works}\label{how-it-works}
+
+The CLI calls Samsung\textquotesingle s stub endpoint:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{https://vas.samsungapps.com/stub/stubDownload.as}
+\end{Highlighting}
+\end{Shaded}
+
+It sends the package name, device model, Android SDK level, and the device
+profile parameters, then parses the XML response for the APK version, size,
+product name, and download URL. The APK itself is streamed from Samsung\textquotesingle s CDN.
+
+Compared with the Android app, the CLI:
+
+\begin{itemize}
+\tightlist
+\item
+  parses XML with \texttt{xml.etree.ElementTree} instead of regexes
+\item
+  uses the \texttt{productName} and \texttt{contentSize} fields the app ignored
+\item
+  keeps the API profile configurable instead of hardcoded
+\item
+  adds resume, history, presets, and machine-readable output
+\end{itemize}
+
+\subsection{Development}\label{development}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Install the project and optional rich extra into a local venv}
+\ExtensionTok{uv}\NormalTok{ sync }\AttributeTok{{-}{-}extra}\NormalTok{ rich}
+
+\CommentTok{\# Run the CLI}
+\ExtensionTok{uv}\NormalTok{ run galaxyapps }\AttributeTok{{-}{-}help}
+
+\CommentTok{\# Unit tests (no network required; one test runs a local HTTP server)}
+\ExtensionTok{uv}\NormalTok{ run python }\AttributeTok{{-}m}\NormalTok{ unittest discover }\AttributeTok{{-}s}\NormalTok{ tests }\AttributeTok{{-}v}
+\end{Highlighting}
+\end{Shaded}
+
+Layout:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{galaxyapps/}
+\NormalTok{├── api.py          \# URL building, XML parsing, network lookup}
+\NormalTok{├── cli.py          \# argparse commands and the wizard}
+\NormalTok{├── config.py       \# JSON config and history}
+\NormalTok{├── download.py     \# streaming download, resume, collisions}
+\NormalTok{├── presets.py      \# verified app + device lists}
+\NormalTok{├── ui.py           \# rich/plain output and progress}
+\NormalTok{└── validation.py   \# model, SDK, and package validation}
+\NormalTok{tests/}
+\end{Highlighting}
+\end{Shaded}
+
+The preset packages in \texttt{presets.py} were checked against the live API with an
+\texttt{SM-G970F} / SDK 29 profile. Samsung can remove or change packages at any time;
+\texttt{galaxyapps\ apps} only claims what was verified, and you can always pass a
+package name directly.
+
+\subsection{Limitations}\label{limitations}
+
+\begin{itemize}
+\tightlist
+\item
+  Only packages Samsung actually serves for the selected device/SDK are
+  available. A \texttt{resultCode} of \texttt{0} means "no download for this profile".
+\item
+  Samsung\textquotesingle s download URLs can expire. The CLI fetches a fresh URL on every run.
+\item
+  The Android app\textquotesingle s \texttt{old/} directory is reference material, not used at runtime.
+\item
+  Downloading Samsung APKs may be subject to Samsung\textquotesingle s terms of service. Use it
+  for apps you are entitled to install.
+\end{itemize}
+
+\end{document}

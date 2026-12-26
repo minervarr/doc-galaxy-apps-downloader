@@ -1,0 +1,75 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{CLAUDE.md}\label{claudemd}
+
+\begin{quote}
+UPDATE 2026-12-26: the CLI (\texttt{cli.py\ ui.py\ config.py\ \_\_main\_\_.py}) and \texttt{pyproject.toml}/\texttt{uv.lock} moved to \texttt{test\_GalaxyAppsDownloader/cli/} (module \texttt{galaxyapps\_cli}); \texttt{src\_} keeps only the core (\texttt{api\ validation\ download\ presets}) plus \texttt{LICENSE} and \texttt{ESSENCE.tex}. See ESTRUCTURA.tex.
+\end{quote}
+
+\begin{quote}
+SPLIT LAYOUT (2026-12-25). GalaxyAppsDownloader is now three sibling repositories, none inside another:
+\texttt{src\_GalaxyAppsDownloader} (\texttt{galaxyapps/} package, \texttt{pyproject.toml}, \texttt{uv.lock}, \texttt{packaging/arch/PKGBUILD}, \texttt{old/} = legacy Android app sources without its tests/README),
+\texttt{test\_GalaxyAppsDownloader} (\texttt{CMakeLists.txt} + \texttt{run\_tests.sh}, \texttt{tests/} = the 46 unittest tests, \texttt{old\_android\_tests/\{unit,androidTest\}} = old \texttt{old/app/src/\{test,androidTest\}}),
+\texttt{doc\_GalaxyAppsDownloader} (this one: README.md, \texttt{docs/manual/} LaTeX manual, \texttt{old/app/README.md}).
+Old path -\textgreater{} new repo: \texttt{galaxyapps/\ pyproject.toml\ uv.lock\ packaging/\ old/} -\textgreater{} src\_; \texttt{tests/} -\textgreater{} test\_/tests; \texttt{old/app/src/test} -\textgreater{} test\_/old\_android\_tests/unit; \texttt{old/app/src/androidTest} -\textgreater{} test\_/old\_android\_tests/androidTest; \texttt{README.md\ docs/\ old/app/README.md} -\textgreater{} here (same relative paths).
+Run the tests: \texttt{cmake\ -S\ ../test\_GalaxyAppsDownloader\ -B\ build\ \&\&\ ctest\ -\/-test-dir\ build} or \texttt{../test\_GalaxyAppsDownloader/run\_tests.sh}. Variables: \texttt{GAD\_SRC\_DIR}, \texttt{GAD\_DOC\_DIR}.
+Changes in src\_: \texttt{readme\ =\ "README.md"} removed from pyproject.toml (README lives here) and \texttt{check()} removed from the PKGBUILD (tests live in test\_). There is no LICENSE file in the original and none was invented.
+Historical absolute path (docs/manual/latexmkrc): /home/nerio/code/minervarr/latexApaSeveTemplate/tex.
+\end{quote}
+
+\end{document}

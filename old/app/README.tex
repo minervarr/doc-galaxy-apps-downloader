@@ -1,0 +1,262 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Samsung APK Downloader - Android App}\label{samsung-apk-downloader---android-app}
+
+\subsection{Project Overview}\label{project-overview}
+
+This Android application is a direct port of the Python script \texttt{SamsungApkDownloader.py}. It allows users to download Samsung APK files directly from Samsung servers using device model, SDK version, and package name.
+
+\subsection{Current Status: Phase 1 - Super Basic Version ✅}\label{current-status-phase-1---super-basic-version-white_check_mark}
+
+The app implements the core functionality with minimal UI as specified in the development plan:
+
+\subsubsection{Features Implemented}\label{features-implemented}
+
+\begin{itemize}
+\tightlist
+\item
+  ✅ Three plain text input fields (Device Model, SDK Version, Package Name)
+\item
+  ✅ Core Samsung API integration
+\item
+  ✅ HTTP GET requests to Samsung servers
+\item
+  ✅ XML response parsing using regex (same pattern as Python script)
+\item
+  ✅ Version code and version name display
+\item
+  ✅ Y/N download confirmation
+\item
+  ✅ APK download to Downloads folder using DownloadManager
+\item
+  ✅ Basic completion messages and error handling
+\item
+  ✅ Storage permissions handling
+\end{itemize}
+
+\subsubsection{Architecture}\label{architecture}
+
+The app follows clean code principles and SOLID design patterns:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{MainActivity.java} - UI controller following MVC pattern
+\item
+  \textbf{SamsungApiClient.java} - Network layer with single responsibility
+\item
+  \textbf{ApkInfo.java} - Value object for data transfer
+\item
+  \textbf{Separation of Concerns} - UI, networking, and data handling are separated
+\end{itemize}
+
+\subsubsection{Technical Specifications}\label{technical-specifications}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Minimum SDK}: API 23 (Android 6.0)
+\item
+  \textbf{Target SDK}: API 36
+\item
+  \textbf{Architecture}: Single Activity with proper separation of concerns
+\item
+  \textbf{Network}: HTTP requests using HttpURLConnection
+\item
+  \textbf{Downloads}: Android DownloadManager
+\item
+  \textbf{Permissions}: Storage access for file operations
+\end{itemize}
+
+\subsection{How to Use}\label{how-to-use}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Device Model}: Enter your Samsung device model (e.g., \texttt{SM-G950F})
+\item
+  \textbf{SDK Version}: Enter Android SDK version (e.g., \texttt{29} for Android 10)
+\item
+  \textbf{Package Name}: Enter Samsung app package name (e.g., \texttt{com.sec.android.app.myfiles})
+\item
+  \textbf{Tap "Download APK"}: App fetches APK information from Samsung servers
+\item
+  \textbf{Review Information}: Check version code and version name
+\item
+  \textbf{Confirm Download}: Tap "Confirm Download" to start the download
+\item
+  \textbf{Check Downloads}: APK file will be saved to your Downloads folder
+\end{enumerate}
+
+\subsection{Code Structure}\label{code-structure}
+
+\begin{verbatim}
+app/src/main/java/com/example/galaxyappsdownloader/
+├── MainActivity.java          # Main UI controller
+├── SamsungApiClient.java      # Samsung API communication
+└── ApkInfo.java              # Data transfer object
+
+app/src/main/res/
+├── layout/activity_main.xml   # Main UI layout
+├── values/strings.xml         # String resources
+└── xml/network_security_config.xml  # Network configuration
+\end{verbatim}
+
+\subsection{Technical Implementation Notes}\label{technical-implementation-notes}
+
+\subsubsection{Samsung API Integration}\label{samsung-api-integration}
+
+The app uses the same Samsung API endpoint as the Python script:
+
+\begin{verbatim}
+https://vas.samsungapps.com/stub/stubDownload.as?appId={package}&deviceId={model}&mcc=425&mnc=01&csc=ILO&sdkVer={sdk}&pd=0&systemId=1608665720954&callerId=com.sec.android.app.samsungapps&abiType=64&extuk=0191d6627f38685f
+\end{verbatim}
+
+\subsubsection{XML Parsing}\label{xml-parsing}
+
+Uses the same regex pattern as the Python script to extract:
+
+\begin{itemize}
+\tightlist
+\item
+  Result code and message
+\item
+  Download URI
+\item
+  Version code and name
+\end{itemize}
+
+\subsubsection{Error Handling}\label{error-handling}
+
+\begin{itemize}
+\tightlist
+\item
+  Network connectivity issues
+\item
+  Samsung server errors
+\item
+  Permission denials
+\item
+  Invalid responses
+\end{itemize}
+
+\subsection{Next Steps: Phase 2 - Enhanced Version}\label{next-steps-phase-2---enhanced-version}
+
+Future enhancements planned:
+
+\begin{itemize}
+\tightlist
+\item
+  First launch setup with storage folder selection
+\item
+  Device model dropdown with saved models
+\item
+  Input validation and smart suggestions
+\item
+  Settings screen for preferences
+\item
+  Enhanced UI with better design
+\item
+  Offline capability with appropriate error handling
+\end{itemize}
+
+\subsection{Building the Project}\label{building-the-project}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Clone the repository
+\item
+  Open in Android Studio
+\item
+  Sync Gradle files
+\item
+  Build and run on device/emulator
+\end{enumerate}
+
+\subsection{Permissions Required}\label{permissions-required}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{INTERNET}: For Samsung API requests
+\item
+  \textbf{WRITE\_EXTERNAL\_STORAGE}: For downloading APK files (API 28 and below)
+\item
+  \textbf{ACCESS\_NETWORK\_STATE}: For network connectivity checks
+\end{itemize}
+
+\subsection{Compatibility}\label{compatibility}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Android 6.0+ (API 23)}: Minimum supported version
+\item
+  \textbf{Samsung Devices}: Optimized for but works on any Android device
+\item
+  \textbf{Network}: Requires internet connection for API requests
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\emph{This project replicates the functionality of the original Python script while following Android development best practices and clean code principles.}
+
+\end{document}
