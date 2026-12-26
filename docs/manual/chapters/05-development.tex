@@ -13,6 +13,12 @@ uv run python -m unittest discover -s tests -v
 \end{verbatim}
 The 46 tests need no network; one of them starts a local HTTP server. They cover the API parser, the command line, configuration and history, downloads (resume, overwrite, rename), the presets, and validation. They use only \texttt{unittest}, so no test runner has to be installed; when running without \texttt{uv}, set \texttt{PYTHONPATH=.}.
 
+\section{C++ core}
+\begin{verbatim}
+../test_GalaxyAppsDownloader/run_tests.sh
+\end{verbatim}
+configures \texttt{test\_GalaxyAppsDownloader} (which includes \texttt{src\_GalaxyAppsDownloader}), builds in \texttt{\~{}/.cache/galaxyapps\_tests} and runs \texttt{ctest}: \texttt{unit\_tests} (C++), \texttt{conformance\_cpp\_vs\_python} and \texttt{reference\_python\_unittest}. The conformance test runs the Python probe and the C++ \texttt{gad-probe} on the same offline cases and requires byte-identical output; downloads use a loopback HTTP server, never the internet. The core alone configures with \texttt{cmake -S src\_GalaxyAppsDownloader -B build}.
+
 \section{Packaging}
 \texttt{packaging/arch/PKGBUILD} builds a wheel from the local tree and installs it into \texttt{/usr}. Run \texttt{makepkg -f} inside \texttt{packaging/arch} to obtain the \texttt{.pkg.tar.zst} package. The build needs \texttt{python-build}, \texttt{python-installer}, and \texttt{python-hatchling}.
 

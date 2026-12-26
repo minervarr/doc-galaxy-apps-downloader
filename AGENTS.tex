@@ -58,6 +58,14 @@
 \section{CLAUDE.md}\label{claudemd}
 
 \begin{quote}
+UPDATE 2026-12-26 (C++ port): the core is now C++20 in \texttt{src\_GalaxyAppsDownloader} (\texttt{include/galaxyapps}, \texttt{src}, \texttt{CMakeLists.txt}; needs libcurl). The Python core moved to \texttt{test\_GalaxyAppsDownloader/reference\_python/galaxyapps} and is the oracle: \texttt{ctest} runs \texttt{unit\_tests} (C++), \texttt{conformance\_cpp\_vs\_python} (both cores on offline fixtures and a loopback server, identical output required) and \texttt{reference\_python\_unittest} (the original 46 tests). The Python CLI stays in \texttt{test\_} and runs on the Python reference core, not on the C++ library. Differences are listed in \texttt{ESSENCE.tex}. Run: \texttt{test\_GalaxyAppsDownloader/run\_tests.sh}. Earlier paragraphs that mention \texttt{src\_/galaxyapps/} describe the Python layout before this change.
+\end{quote}
+
+\begin{quote}
+UPDATE 2026-12-26 (C++ port): the core is now C++20 in \texttt{src\_GalaxyAppsDownloader} (\texttt{include/galaxyapps}, \texttt{src}, \texttt{CMakeLists.txt}; needs libcurl). The Python core moved to \texttt{test\_GalaxyAppsDownloader/reference\_python/galaxyapps} and is the oracle: \texttt{ctest} runs \texttt{unit\_tests} (C++), \texttt{conformance\_cpp\_vs\_python} (both cores on offline fixtures and a loopback server, identical output required) and \texttt{reference\_python\_unittest} (the original 46 tests). The Python CLI stays in \texttt{test\_} and runs on the Python reference core, not on the C++ library. Differences are listed in \texttt{ESSENCE.tex}. Run: \texttt{test\_GalaxyAppsDownloader/run\_tests.sh}. Earlier paragraphs that mention \texttt{src\_/galaxyapps/} describe the Python layout before this change.
+\end{quote}
+
+\begin{quote}
 UPDATE 2026-12-26: the CLI (\texttt{cli.py\ ui.py\ config.py\ \_\_main\_\_.py}) and \texttt{pyproject.toml}/\texttt{uv.lock} moved to \texttt{test\_GalaxyAppsDownloader/cli/} (module \texttt{galaxyapps\_cli}); \texttt{src\_} keeps only the core (\texttt{api\ validation\ download\ presets}) plus \texttt{LICENSE} and \texttt{ESSENCE.tex}. See ESTRUCTURA.tex.
 \end{quote}
 

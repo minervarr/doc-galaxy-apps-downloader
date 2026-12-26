@@ -1,6 +1,6 @@
 % SPDX-License-Identifier: AGPL-3.0-or-later
 \chapter{Architecture}\label{ch:arch}
-The program is the Python package \texttt{galaxyapps}, with no required dependencies.
+The reusable core is the C++20 library \texttt{galaxyapps} (repository \texttt{src\_GalaxyAppsDownloader}), which needs libcurl. The command-line program described in the rest of this manual is a Python developer front end that runs on the Python reference core kept in \texttt{test\_GalaxyAppsDownloader/reference\_python}; the module list below names the Python files, and each has a C++ twin: \texttt{api.cc}, \texttt{validation.cc}, \texttt{download.cc}, \texttt{presets.cc}, plus \texttt{xml.cc} (own small XML reader replacing \texttt{ElementTree}) and \texttt{http.cc} (libcurl replacing \texttt{urllib}).
 
 \section{Modules}
 \begin{description}
