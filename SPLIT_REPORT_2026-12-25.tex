@@ -1,0 +1,24 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[margin=1.8cm]{geometry}\usepackage{fvextra}
+\title{GalaxyAppsDownloader: report of the split into src\_, doc\_ and test\_}\date{2026-12-25}
+\begin{document}\maketitle
+Historical record, in Spanish, as written that day: what was compared before and after, what passed, what was
+\textbf{not} tested and what was left to decide. Names and paths are those of that date and may have changed since.
+Lines about credentials and personal data were left out.
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+PRUEBA GalaxyAppsDownloader (prefijo GAD) - 2026-12-25
+Original: ~/code/minervarr/GalaxyAppsDownloader (rama master, proyecto Python/hatchling + app Android antigua en old/). Sin CMake.
+Repos nuevos (main, un commit "initial import", autor nava): src_ 71 archivos, doc_ 14, test_ 11.
+- src_: galaxyapps/ (9 .py), pyproject.toml, uv.lock, packaging/arch/PKGBUILD, .gitignore, old/ (app Android antigua sin README ni tests, incl. gradle-wrapper.jar).
+- doc_: README.md, AGENTS.md (+CLAUDE.md symlink, con mapa de rutas), docs/manual (LaTeX, sin build/), old/app/README.md.
+- test_: CMakeLists.txt (GAD_SRC_DIR, GAD_DOC_DIR; FATAL_ERROR si falta src_), run_tests.sh, tests/ (6 modulos, 46 tests unittest), old_android_tests/{unit,androidTest} (plantillas Android, no ejecutables aqui).
+LINEA BASE (copia sin .venv): python3 3.14 -m unittest discover -s tests -v -> 46 tests OK, 3 corridas iguales (no intermitente). El original no usa ctest ni pytest (pytest no instalado).
+REPARTO: ctest desde test_ -> 1 test "galaxyapps_unittest" (agrupa los 46), Passed x3; run_tests.sh -> 46 OK. Mismo conjunto y resultado.
+Docs: latexmk -lualatex en copia privada genera build/main.pdf (OK).
+Rutas ~: solo en doc_ (docs/manual/latexmkrc y AGENTS.md, historico: latexApaSeveTemplate/tex).
+DECISIONES: (1) en src_ se quito `readme = "README.md"` de pyproject.toml (el README esta en doc_; si no, hatchling no construye) y la seccion [tool.pytest.ini_options] (testpaths ya no existe). (2) en el PKGBUILD se quito check() (corria unittest sobre tests/). (3) ctest agrupa los 46 tests en uno. (4) old/ (Android) se trata como codigo fuente legado; sus tests y README se movieron a test_/doc_. (5) .ruff_cache y .venv no se copiaron.
+SIN LICENSE en el original; no se invento. No clasificado: nada.
+Cambios en el original/consumidores: el original deberia pasar a un repo con los tres submodulos o abandonarse; el PKGBUILD usa $startdir/../.. como fuente (sigue valido dentro de src_); la URL del PKGBUILD apunta al repo viejo GalaxyAppsDownloader.
+
+\end{Verbatim}
+\end{document}
